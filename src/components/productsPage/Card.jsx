@@ -1,16 +1,6 @@
 import { Link } from "react-router-dom";
 
-const Card = () => {
-  const data = {
-    id: 1,
-    title: "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
-    price: 109.95,
-    description:
-      "Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday",
-    category: "men's clothing",
-    image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png",
-    rating: { rate: 3.9, count: 120 },
-  };
+const Card = ({ data }) => {
   return (
     <article className="w-full bg-slate-900 border-slate-950 rounded-xl py-3 px-4 shadow-md shadow-slate-950 relative flex flex-col justify-between">
       <div className="w-full">
