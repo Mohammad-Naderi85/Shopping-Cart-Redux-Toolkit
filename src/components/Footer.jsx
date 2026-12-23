@@ -1,6 +1,8 @@
 const Footer = () => {
   return (
-    <div>Footer</div>
+    <footer className="relative bottom-0 py-5">
+        <p className="text-center text-lg text-slate-100 font-semibold">© 2026 All Rights Reserved.</p>
+    </footer>
   );
 };
 
