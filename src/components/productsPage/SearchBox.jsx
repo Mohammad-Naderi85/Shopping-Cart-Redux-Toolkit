@@ -1,10 +1,19 @@
-const SearchBox = () => {
+import { createQueryObject } from "../../helpers/helper";
+
+const SearchBox = ({ query, setQuery, search, setSearch }) => {
+  const searchHandler = (e) => {
+    e.preventDefault();
+    setQuery((query) => createQueryObject(query, { search }));
+  };
+
   return (
-    <form className="relative w-full">
+    <form className="relative w-full" onSubmit={searchHandler}>
       <input
         type="text"
         placeholder="Search ..."
         className="w-full bg-slate-900 border border-slate-950 rounded-xl text-md text-white py-3 pr-3 pl-4 shadow-md shadow-slate-950 focus:outline-violet-600 focus:outline-2 focus:outline-offset-4"
+        value={search}
+        onChange={(e) => setSearch(e.target.value.toLowerCase())}
       />
       <button
         type="submit"
