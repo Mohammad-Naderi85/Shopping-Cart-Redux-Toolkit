@@ -42,7 +42,7 @@ const ProductsPage = () => {
   }, [query]);
 
   return (
-    <div className="max-w-[1240px] mx-auto px-5 w-full mt-10">
+    <main className="max-w-[1240px] mx-auto px-5 w-full mt-10">
       <h1 className="text-center font-bold text-white text-2xl md:text-3xl">
         Products
       </h1>
@@ -60,31 +60,29 @@ const ProductsPage = () => {
           />
         </div>
       ) : (
-        <section className="flex flex-col-reverse md:flex-row justify-between gap-x-10 gap-y-10 mt-10 w-full">
-          <main className="w-full md:w-[73%] lg:w-[78%]">
+        <div className="flex flex-col-reverse md:flex-row justify-between gap-x-10 gap-y-10 mt-10 w-full">
+          <section className="w-full md:w-[73%] lg:w-[78%]">
             {!displayedProducts.length ? (
               <p className="text-center text-white text-xl mt-10">
                 Not Found !
               </p>
             ) : (
-              <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {displayedProducts.map((product) => (
-                    <Card key={product.id} data={product} />
-                  ))}
-                </div>
-              </>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                {displayedProducts.map((product) => (
+                  <Card key={product.id} data={product} />
+                ))}
+              </div>
             )}
-          </main>
+          </section>
           <Sidebar
             query={query}
             setQuery={setQuery}
             search={search}
             setSearch={setSearch}
           />
-        </section>
+        </div>
       )}
-    </div>
+    </main>
   );
 };
 
