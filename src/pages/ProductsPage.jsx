@@ -19,7 +19,7 @@ const ProductsPage = () => {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const { loading, products, error } = useSelector((state) => state.products);
+  const { loading, products, error } = useSelector((store) => store.products);
   const dispatch = useDispatch();
 
   useEffect(() => {
