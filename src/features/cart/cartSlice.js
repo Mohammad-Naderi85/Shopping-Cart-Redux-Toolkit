@@ -44,11 +44,12 @@ const cartSlice = createSlice({
         state.total = sumPrice(state.selectedItems);
         state.checkout = false;
     },
-    checkout: (state, action) => {
+    checkout: (state) => {
         state.selectedItems = [];
         state.itemsCounter = 0;
         state.total = 0;
         state.checkout = true;
+        toast.success("Your Order Has Been Confirmed Successfully");
     },
   },
 });
