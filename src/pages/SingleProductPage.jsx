@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
-import { RotatingLines } from "react-loader-spinner";
 
 import { fetchSingleProduct } from "../features/products/singleProductSlice";
 import { productQuantity } from "../helpers/helper";
 import { addItem, decrease, increase, removeItem } from "../features/cart/cartSlice";
+import Loading from "../components/Loading";
 
 
 const SingleProductPage = () => {
@@ -25,9 +25,11 @@ const SingleProductPage = () => {
   };
   if (state.singleProduct.loading || state.singleProduct.product.id !== +id) {
     return (
-      <div className="flex justify-center mt-10">
-        <RotatingLines height="96" width="96" color="#7f22fe" strokeWidth={3} />
-      </div>
+      <Loading
+        color="#7f22fe"
+        size="96"
+        strokeWidth="3"
+      />
     );
   };
 

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { RotatingLines } from "react-loader-spinner";
 import { useSearchParams } from "react-router-dom";
 
 import Card from "../components/productsPage/Card";
@@ -11,6 +10,7 @@ import {
   getInitialQuery,
   searchProducts,
 } from "../helpers/helper";
+import Loading from "../components/Loading";
 
 const ProductsPage = () => {
   const [displayedProducts, setDisplayedProducts] = useState([]);
@@ -48,17 +48,11 @@ const ProductsPage = () => {
       </h1>
 
       {loading ? (
-        <div className="flex justify-center mt-10">
-          <RotatingLines
-            visible={true}
-            height="96"
-            width="96"
-            color="#7f22fe"
-            strokeWidth="3"
-            animationDuration="0.75"
-            ariaLabel="rotating-lines-loading"
-          />
-        </div>
+        <Loading
+          color="#7f22fe"
+          size="96"
+          strokeWidth="3"
+        />
       ) : (
         <div className="flex flex-col-reverse md:flex-row justify-between gap-x-10 gap-y-10 mt-10 w-full">
           <section className="w-full md:w-[73%] lg:w-[78%]">
