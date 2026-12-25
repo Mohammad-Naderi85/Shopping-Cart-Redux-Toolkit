@@ -27,7 +27,7 @@ const Card = ({ data }) => {
         </div>
         <p className="font-semibold text-slate-200 mt-5">${data.price}</p>
       </div>
-      <div className="flex justify-start items-center gap-x-3 pb-1 mt-4">
+      <div className="flex justify-end items-center gap-x-3 pb-1 mt-4">
         {quantity === 1 && (
           <button
             className="bg-violet-600 text-white p-2 rounded-md cursor-pointer transition-all hover:bg-violet-700"

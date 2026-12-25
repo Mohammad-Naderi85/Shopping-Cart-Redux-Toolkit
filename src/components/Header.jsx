@@ -5,7 +5,7 @@ const Header = () => {
   const { itemsCounter } = useSelector((store) => store.cart);
   return (
     <header className="px-5 mt-10">
-      <div className="max-w-[1240px] mx-auto bg-slate-900 border border-slate-800 py-5 px-6 md:py-7 md:px-10 rounded-full shadow-md shadow-slate-950 flex justify-between items-center">
+      <div className="max-w-[1200px] mx-auto bg-slate-900 border border-slate-800 py-5 px-6 md:py-7 md:px-10 rounded-full shadow-md shadow-slate-950 flex justify-between items-center">
         <h1 className="text-white text-2xl md:text-3xl lg:text-4xl font-bold">
           <Link to="/">LOGO</Link>
         </h1>
