@@ -8,8 +8,7 @@ const initialState = {
 };
 
 const fetchProducts = createAsyncThunk("products/fetchProducts", () => {
-  return api.get("/products")
-    .then((res) => res);
+  return api.get("/products").then((res) => res);
 });
 
 const productSlice = createSlice({
@@ -17,17 +16,17 @@ const productSlice = createSlice({
   initialState,
   extraReducers: (builder) => {
     builder.addCase(fetchProducts.pending, (state, action) => {
-        state.loading = true;
+      state.loading = true;
     });
     builder.addCase(fetchProducts.fulfilled, (state, action) => {
-        state.loading = false;
-        state.products = action.payload;
-        state.error = "";
+      state.loading = false;
+      state.products = action.payload;
+      state.error = "";
     });
     builder.addCase(fetchProducts.rejected, (state, action) => {
-        state.loading = false;
-        state.products = [];
-        state.error = action.error.message;
+      state.loading = false;
+      state.products = [];
+      state.error = action.error.message;
     });
   },
 });

@@ -3,7 +3,7 @@ import { useDispatch } from "react-redux";
 import { checkout } from "../../features/cart/cartSlice";
 
 const Sidebar = ({ state }) => {
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
   return (
     <aside className="w-full md:w-[35%] lg:w-[25%] px-5 py-4 bg-slate-900 border border-slate-800 shadow-md shadow-slate-950 rounded-xl">
       <h2 className="text-white font-bold text-md line-clamp-1 pb-3 border-b border-dashed border-slate-300">

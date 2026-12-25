@@ -11,11 +11,10 @@ const initialState = {
 
 const cartSlice = createSlice({
   name: "cart",
-  initialState: () => {
-    const data = localStorage.getItem("products");
-
-    return data ? JSON.parse(data) : initialState;
-  },
+  initialState: () =>
+    localStorage.getItem("products")
+      ? JSON.parse(localStorage.getItem("products"))
+      : initialState,
   reducers: {
     addItem: (state, action) => {
       if (!state.selectedItems.find((item) => item.id === action.payload.id)) {
@@ -25,43 +24,50 @@ const cartSlice = createSlice({
         state.checkout = false;
         localStorage.setItem("products", JSON.stringify(state));
         toast.success("Product Added Successfully");
-      };
+      }
     },
     removeItem: (state, action) => {
-        const newSelectedItems = state.selectedItems.filter((item) => item.id !== action.payload.id);
-        state.selectedItems = newSelectedItems;
-        state.itemsCounter = sumQuantity(state.selectedItems);
-        state.total = sumPrice(state.selectedItems);
-        state.checkout = false;
-        localStorage.setItem("products", JSON.stringify(state));
-        toast.success("Product Removed From Cart");
+      const newSelectedItems = state.selectedItems.filter(
+        (item) => item.id !== action.payload.id,
+      );
+      state.selectedItems = newSelectedItems;
+      state.itemsCounter = sumQuantity(state.selectedItems);
+      state.total = sumPrice(state.selectedItems);
+      state.checkout = false;
+      localStorage.setItem("products", JSON.stringify(state));
+      toast.success("Product Removed From Cart");
     },
     increase: (state, action) => {
-        const increaseIndex = state.selectedItems.findIndex((item) => item.id === action.payload.id);
-        state.selectedItems[increaseIndex].quantity++;
-        state.itemsCounter = sumQuantity(state.selectedItems);
-        state.total = sumPrice(state.selectedItems);
-        state.checkout = false;
-        localStorage.setItem("products", JSON.stringify(state));
+      const increaseIndex = state.selectedItems.findIndex(
+        (item) => item.id === action.payload.id,
+      );
+      state.selectedItems[increaseIndex].quantity++;
+      state.itemsCounter = sumQuantity(state.selectedItems);
+      state.total = sumPrice(state.selectedItems);
+      state.checkout = false;
+      localStorage.setItem("products", JSON.stringify(state));
     },
     decrease: (state, action) => {
-        const decreaseIndex = state.selectedItems.findIndex((item) => item.id === action.payload.id);
-        state.selectedItems[decreaseIndex].quantity--;
-        state.itemsCounter = sumQuantity(state.selectedItems);
-        state.total = sumPrice(state.selectedItems);
-        state.checkout = false;
-        localStorage.setItem("products", JSON.stringify(state));
+      const decreaseIndex = state.selectedItems.findIndex(
+        (item) => item.id === action.payload.id,
+      );
+      state.selectedItems[decreaseIndex].quantity--;
+      state.itemsCounter = sumQuantity(state.selectedItems);
+      state.total = sumPrice(state.selectedItems);
+      state.checkout = false;
+      localStorage.setItem("products", JSON.stringify(state));
     },
     checkout: (state) => {
-        state.selectedItems = [];
-        state.itemsCounter = 0;
-        state.total = 0;
-        state.checkout = true;
-        localStorage.clear();
-        toast.success("Your Order Has Been Confirmed Successfully");
+      state.selectedItems = [];
+      state.itemsCounter = 0;
+      state.total = 0;
+      state.checkout = true;
+      localStorage.clear();
+      toast.success("Your Order Has Been Confirmed Successfully");
     },
   },
 });
 
 export default cartSlice.reducer;
-export const { addItem, removeItem, increase, decrease, checkout } = cartSlice.actions;
+export const { addItem, removeItem, increase, decrease, checkout } =
+  cartSlice.actions;

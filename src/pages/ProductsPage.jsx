@@ -48,11 +48,7 @@ const ProductsPage = () => {
       </h1>
 
       {loading ? (
-        <Loading
-          color="#7f22fe"
-          size="96"
-          strokeWidth="3"
-        />
+        <Loading color="#7f22fe" size="96" strokeWidth="3" />
       ) : (
         <div className="flex flex-col-reverse md:flex-row justify-between gap-x-10 gap-y-10 mt-10 w-full">
           <section className="w-full md:w-[73%] lg:w-[78%]">

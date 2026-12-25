@@ -2,7 +2,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
 import { productQuantity } from "../../helpers/helper";
-import { addItem, increase, decrease, removeItem } from "../../features/cart/cartSlice";
+import {
+  addItem,
+  increase,
+  decrease,
+  removeItem,
+} from "../../features/cart/cartSlice";
 
 const Card = ({ data }) => {
   const state = useSelector((store) => store.cart);

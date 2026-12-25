@@ -1,11 +1,11 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 
 import ProductsPage from "./pages/ProductsPage";
 import CartPage from "./pages/CartPage";
-import NotFound from "./pages/NotFound";
 import SingleProductPage from "./pages/SingleProductPage";
 import Layout from "./layout/Layout";
-import { Toaster } from "react-hot-toast";
+import NotFoundPage from "./pages/NotFoundPage";
 
 const App = () => {
   return (
@@ -15,7 +15,7 @@ const App = () => {
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/:id" element={<SingleProductPage />} />
           <Route path="/cart" element={<CartPage />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Toaster />
     </Layout>

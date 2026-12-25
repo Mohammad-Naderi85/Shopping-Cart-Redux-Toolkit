@@ -17,7 +17,7 @@ const CategoryFilter = ({ query, setQuery }) => {
       <ul className="mt-3" onClick={categoryHandler}>
         {categories.map((item) => (
           <li
-            className={`rounded-xl py-2 px-3 text-md cursor-pointer transition-all my-2 ${(item.category.toLowerCase() === query.category) || (!query.category && item.category === "All") ? "bg-violet-200 text-violet-500" : "text-white hover:bg-violet-700/15"}`}
+            className={`rounded-xl py-2 px-3 text-md cursor-pointer transition-all my-2 ${item.category.toLowerCase() === query.category || (!query.category && item.category === "All") ? "bg-violet-200 text-violet-500" : "text-white hover:bg-violet-700/15"}`}
             key={item.id}
           >
             {item.category}
