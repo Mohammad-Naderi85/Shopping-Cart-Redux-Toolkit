@@ -5,6 +5,7 @@ import CartPage from "./pages/CartPage";
 import NotFound from "./pages/NotFound";
 import SingleProductPage from "./pages/SingleProductPage";
 import Layout from "./layout/Layout";
+import { Toaster } from "react-hot-toast";
 
 const App = () => {
   return (
@@ -16,6 +17,7 @@ const App = () => {
           <Route path="/cart" element={<CartPage />} />
           <Route path="*" element={<NotFound />} />
       </Routes>
+      <Toaster />
     </Layout>
   );
 };

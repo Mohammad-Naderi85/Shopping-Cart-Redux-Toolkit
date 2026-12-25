@@ -34,4 +34,14 @@ export const getInitialQuery = (searchParams) => {
   if(category) query.category = category;
 
   return query;
-}
+};
+
+export const sumPrice = (products) => products.reduce((total, product) => total + product.price * product.quantity, 0).toFixed(2);
+export const sumQuantity = (products) => products.reduce((counter, product) => counter + product.quantity, 0);
+
+
+export const productQuantity = (state, id) => {
+  const index = state.selectedItems.findIndex((item) => item.id === id);
+  if(index === -1) return 0;
+  else return state.selectedItems[index].quantity;
+};
